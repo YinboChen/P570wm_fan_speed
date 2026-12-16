@@ -1,0 +1,13 @@
+#!/bin/bash
+ec=/sys/kernel/debug/ec/ec0/io
+modprobe ec_sys
+
+while sleep 1; do
+    for off in 208 210 212; do
+        read -r hi lo < <(dd if=$ec bs=1 skip=$off count=2 2>/dev/null | od -An -tu1)
+        raw=$((hi * 256 + lo))
+        rpm=$(( raw ? 2156220 / raw : 0 ))
+        printf '0x%X: %5d RPM   ' "$off" "$rpm"
+    done
+    echo
+done
