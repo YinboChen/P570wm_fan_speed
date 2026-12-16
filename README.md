@@ -1,5 +1,5 @@
-#compile and add it to senosrs
-#Dev environment is Ubuntu 24.04 LST
+# Compile and add it to sensors
+#Dev environment is Ubuntu 24.04 LTS
 
 1. The p570wm EC raw value is under /sys/kernel/debug/ec/ec0/io
  	- raw value looks like:
